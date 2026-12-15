@@ -6,12 +6,12 @@ A simple combinational Verilog hardware module implementing a simplified floatin
 
 | Signal | Direction | Width | Description |
 | :--- | :--- | :--- | :--- |
-| `c1` | `input` | 4 bits | First mantissa |
-| `c2` | `input` | 4 bits | Second mantissa |
-| `e1` | `input` | 2 bits | First exponent |
-| `e2` | `input` | 2 bits | Second exponent |
-| `c` | `output` | 5 bits | Sum mantissa |
-| `e` | `output` | 2 bits | Selected larger exponent |
+| c1 | input | 4 bits | First mantissa |
+| c2 | input | 4 bits | Second mantissa |
+| e1 | input | 2 bits | First exponent |
+| e2 | input | 2 bits | Second exponent |
+| c | output | 5 bits | Sum mantissa |
+| e | output | 2 bits | Sum exponent |
 
 ## How It Works
 
