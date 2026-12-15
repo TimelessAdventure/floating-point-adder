@@ -19,10 +19,3 @@ A simple combinational Verilog hardware module implementing a simplified floatin
 2. **Exponent Difference (`diff`):** Computes `|e1 - e2|` in a 4-bit wire (`e2 - e1` if `sign == 1`, else `e1 - e2`).
 3. **Significand Alignment (`shift`, `shifter`):** Selects the significand with the smaller exponent (`c1` when `sign == 1`, else `c2`) and logically shifts it right (`>>`) by `diff` bits.
 4. **Addition & Exponent Selection (`add1`, `add2`, `eval`):** Adds the aligned significand (`add1`) and the non-shifted significand (`add2`) into 5-bit `c`, and passes the larger exponent to `e`.
-
-## Limitations & Known Issues
-
-* **No Normalization:** Overflow into bit 4 of `c` or leading-zero adjustments do not update `e` or re-normalize `c`.
-* **No Rounding:** Bits shifted out during `shift >> diff` are discarded without guard, round, or sticky bits.
-* **No Sign Bits:** The `sign` wire only controls exponent comparison; signed floating-point values are not supported.
-* **Width Mismatch & Unused Signal:** `eval` is 4 bits wide assigned to a 2-bit output `e` (truncating upper bits), and `cval` (`wire [1:0]`) is declared but unused.
